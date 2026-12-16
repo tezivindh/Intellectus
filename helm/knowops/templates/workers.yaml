@@ -1,4 +1,4 @@
-﻿{{- range $component := list "worker" "reconciler" }}
+{{- range $component := list "worker" "reconciler" }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:

@@ -1,0 +1,29 @@
+# Optional limits for a small demo VM with swap. Apply after compose.oci.yml.
+services:
+  worker:
+    command: celery -A app.services.queue.celery_app worker --pool=solo --concurrency=1 --loglevel=info
+    mem_limit: 384m
+    memswap_limit: 768m
+    environment: &threads
+      OMP_NUM_THREADS: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      TOKENIZERS_PARALLELISM: "false"
+  backend:
+    environment: *threads
+    mem_limit: 384m
+    memswap_limit: 768m
+  reconciler:
+    mem_limit: 96m
+  postgres:
+    command: postgres -c shared_buffers=32MB -c max_connections=50
+    mem_limit: 128m
+  next:
+    mem_limit: 160m
+  minio:
+    environment:
+      GOMEMLIMIT: 100MiB
+    mem_limit: 192m
+  qdrant:
+    mem_limit: 160m
+  redis:
+    mem_limit: 64m

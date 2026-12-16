@@ -1,5 +1,5 @@
-﻿"""
-Knowledge quality module â€” Pydantic schemas.
+"""
+Knowledge quality module — Pydantic schemas.
 """
 
 from datetime import datetime

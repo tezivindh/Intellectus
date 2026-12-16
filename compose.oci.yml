@@ -1,0 +1,57 @@
+# Merge explicitly with docker-compose.yml, excluding the development override.
+x-app: &app
+  restart: unless-stopped
+  env_file: !reset []
+  environment:
+    APP_ENV: production
+    DEBUG: "false"
+    SECRET_KEY: ${SECRET_KEY:?Missing application secret}
+    JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Missing JWT secret}
+    CORS_ORIGINS: '["${ORIGIN:-http://localhost:3000}"]'
+    DATABASE_URL: postgresql+asyncpg://Intellectus:${DB_PASSWORD:?Missing database password}@postgres:5432/Intellectus
+    TEST_DATABASE_URL: !reset null
+    MINIO_ACCESS_KEY: Intellectus
+    MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:?Missing storage secret}
+    LLM_API_KEY: ${LLM_API_KEY:-}
+
+services:
+  postgres:
+    restart: unless-stopped
+    ports: !reset []
+    volumes: !override [postgres_data:/var/lib/postgresql/data]
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Missing database password}
+  redis:
+    restart: unless-stopped
+    ports: !reset []
+  qdrant:
+    restart: unless-stopped
+    ports: !reset []
+  minio:
+    restart: unless-stopped
+    ports: !reset []
+    environment:
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?Missing storage secret}
+  backend:
+    <<: *app
+    ports: !reset []
+  worker: *app
+  reconciler: *app
+  next:
+    restart: unless-stopped
+  frontend:
+    restart: unless-stopped
+    ports: !override ["127.0.0.1:3000:8080"]
+  gateway:
+    profiles: [https]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: ["caddy", "reverse-proxy", "--from", "${DOMAIN:-localhost}", "--to", "frontend:8080"]
+    ports: ["80:80", "443:443"]
+    volumes:
+      - caddy_data:/data
+    depends_on: [frontend]
+    networks: [Intellectus]
+
+volumes:
+  caddy_data:

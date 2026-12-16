@@ -1,5 +1,5 @@
-﻿"""
-Versioning â€” API router.
+"""
+Versioning — API router.
 """
 
 from datetime import datetime

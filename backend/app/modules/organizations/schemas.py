@@ -1,5 +1,5 @@
-﻿"""
-Organizations module â€” Pydantic schemas.
+"""
+Organizations module — Pydantic schemas.
 """
 
 from datetime import datetime

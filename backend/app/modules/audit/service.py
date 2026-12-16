@@ -1,5 +1,5 @@
-﻿"""
-Audit module â€” Service layer.
+"""
+Audit module — Service layer.
 
 Provides a simple interface for logging audit events from any module.
 """

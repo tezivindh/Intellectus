@@ -1,5 +1,5 @@
-﻿"""
-Identity module â€” Pydantic schemas.
+"""
+Identity module — Pydantic schemas.
 
 Request/response models for authentication and user management.
 """

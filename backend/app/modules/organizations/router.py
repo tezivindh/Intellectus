@@ -1,5 +1,5 @@
-﻿"""
-Organizations module â€” API router.
+"""
+Organizations module — API router.
 
 Organization CRUD, membership management, and group operations.
 All endpoints require authentication and organization membership.

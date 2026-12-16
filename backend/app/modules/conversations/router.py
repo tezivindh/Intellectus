@@ -1,5 +1,5 @@
-﻿"""
-Conversations module â€” API router.
+"""
+Conversations module — API router.
 
 Conversation CRUD and the RAG chat endpoint. All routes are scoped to an
 organization and enforce membership + per-user conversation ownership.

@@ -1,5 +1,5 @@
-﻿"""
-Actions module â€” API router.
+"""
+Actions module — API router.
 """
 
 import json

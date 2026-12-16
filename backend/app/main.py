@@ -1,4 +1,4 @@
-﻿"""
+"""
 FastAPI application factory.
 
 Creates the application with middleware, routers, exception handlers,
@@ -181,7 +181,7 @@ def _register_routers(app: FastAPI) -> None:
     app.include_router(knowledge_router, prefix="/api/v1")
     app.include_router(actions_router, prefix="/api/v1")
 
-    # Health check â€” no auth required
+    # Health check — no auth required
     @app.get("/health", tags=["health"])
     async def health_check() -> dict[str, str]:
         return {"status": "healthy", "service": "Intellectus"}

@@ -1,5 +1,5 @@
-﻿"""
-Actions module â€” Pydantic schemas.
+"""
+Actions module — Pydantic schemas.
 """
 
 from datetime import date, datetime

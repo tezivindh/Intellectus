@@ -1,5 +1,5 @@
-﻿"""
-Documents module â€” Pydantic schemas.
+"""
+Documents module — Pydantic schemas.
 
 Request/response models for document CRUD, upload, and permission management.
 """

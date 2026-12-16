@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Create cluster secrets without writing or printing credential values."""
 import argparse
 import json
@@ -9,8 +9,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--namespace", default="Intellectus")
-parser.add_argument("--release", default="Intellectus")
+parser.add_argument("--namespace", default="knowops")
+parser.add_argument("--release", default="knowops")
 args = parser.parse_args()
 
 

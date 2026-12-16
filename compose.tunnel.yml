@@ -1,0 +1,12 @@
+# Connect only the Nginx frontend to the existing cloudflared network.
+services:
+  frontend:
+    networks: !override
+      Intellectus: {}
+      tunnel:
+        aliases: [knowops-web]
+
+networks:
+  tunnel:
+    external: true
+    name: ${TUNNEL_NETWORK:?Set the Docker network used by cloudflared}

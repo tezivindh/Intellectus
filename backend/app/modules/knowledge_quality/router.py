@@ -1,5 +1,5 @@
-﻿"""
-Knowledge quality module â€” API router.
+"""
+Knowledge quality module — API router.
 """
 
 import json

@@ -1,5 +1,5 @@
-﻿"""
-Organizations module â€” Service layer.
+"""
+Organizations module — Service layer.
 
 Organization CRUD, membership management, and group operations.
 All operations enforce tenant scoping.

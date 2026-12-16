@@ -1,9 +1,9 @@
-﻿apiVersion: v1
+apiVersion: v1
 kind: Namespace
 metadata:
-  name: Intellectus
+  name: knowops
   labels:
-    app.kubernetes.io/name: Intellectus
+    app.kubernetes.io/name: knowops
     pod-security.kubernetes.io/enforce: baseline
 ---
 apiVersion: v1

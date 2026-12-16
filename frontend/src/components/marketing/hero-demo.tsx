@@ -1,11 +1,11 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 
 /**
- * A scripted, interactive replica of the Ask screen. Purpose: explanation â€”
- * it shows in a few seconds what the product does (search â†’ cited answer â†’
+ * A scripted, interactive replica of the Ask screen. Purpose: explanation —
+ * it shows in a few seconds what the product does (search → cited answer →
  * open the exact passage). It plays once, then hands control to the visitor.
  */
 
@@ -13,7 +13,7 @@ const SOURCES = [
   {
     n: 1,
     doc: "Leave Policy 2025",
-    where: "Â§ Annual leave",
+    where: "§ Annual leave",
     before: "Full-time employees receive ",
     mark: "20 days",
     after: " of paid annual leave per calendar year. Up to 5 unused days carry into the next year.",
@@ -28,7 +28,7 @@ const SOURCES = [
   },
 ];
 
-// Phases: 0 question Â· 1 searching Â· 2 answer Â· 3 sources Â· 4 interactive
+// Phases: 0 question · 1 searching · 2 answer · 3 sources · 4 interactive
 const TIMELINE = [400, 1300, 2300, 3000];
 
 export function HeroDemo() {
@@ -104,7 +104,7 @@ export function HeroDemo() {
                 />
               ))}
             </span>
-            Searching 3 documentsâ€¦
+            Searching 3 documents…
           </p>
 
           <p className={`leading-[1.7] text-ink ${show(2)}`}>

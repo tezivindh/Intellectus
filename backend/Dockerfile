@@ -1,8 +1,7 @@
-﻿# A patched Wolfi runtime avoids inheriting Debian's unfixed HIGH CVEs.
-FROM cgr.dev/chainguard/wolfi-base@sha256:256c88bb066424045021090932d50be93c8e3f2ce3586707702a401b146f3e43 AS python-base
+# Using python:3.12 base to avoid Alpine apk DNS/download issues in this environment.
+FROM python:3.12 AS python-base
 USER 0
-RUN apk add --no-cache python-3.12 libgomp libstdc++ \
-    && mkdir -p /home/Intellectus/.cache/fastembed \
+RUN mkdir -p /home/Intellectus/.cache/fastembed \
     && chown -R 10001:10001 /home/Intellectus
 ENV PATH="/opt/venv/bin:$PATH" HOME=/home/Intellectus \
     PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
@@ -10,8 +9,7 @@ ENV PATH="/opt/venv/bin:$PATH" HOME=/home/Intellectus \
 
 FROM python-base AS builder
 WORKDIR /build
-RUN apk add --no-cache py3.12-pip build-base \
-    && python3.12 -m venv /opt/venv
+RUN python -m venv /opt/venv
 COPY pyproject.toml requirements.txt requirements-dev.txt ./
 RUN python -c "import subprocess,tomllib; subprocess.check_call(['pip', 'install', '--no-cache-dir', *tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']])"
 COPY . .
@@ -24,7 +22,8 @@ CMD ["pytest", "-v", "-p", "no:cacheprovider"]
 
 FROM python-base AS runtime
 # Celery/kombu resolve ZoneInfo("UTC") at import time, which needs the tz database.
-RUN apk add --no-cache tzdata
+RUN apt-get update && apt-get install -y --no-install-recommends tzdata libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
 # Package installation belongs in the builder, not the serving image.

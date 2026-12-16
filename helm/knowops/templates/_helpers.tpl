@@ -1,6 +1,6 @@
-﻿{{- define "Intellectus.name" -}}{{ .Release.Name }}{{- end -}}
+{{- define "Intellectus.name" -}}{{ .Release.Name }}{{- end -}}
 {{- define "Intellectus.labels" -}}
-app.kubernetes.io/name: Intellectus
+app.kubernetes.io/name: knowops
 app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end -}}

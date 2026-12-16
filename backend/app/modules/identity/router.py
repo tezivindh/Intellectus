@@ -1,5 +1,5 @@
-﻿"""
-Identity module â€” API router.
+"""
+Identity module — API router.
 
 Authentication endpoints: register, login, refresh, logout, and user profile.
 """

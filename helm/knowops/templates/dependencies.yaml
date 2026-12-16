@@ -1,4 +1,4 @@
-﻿{{- $services := list
+{{- $services := list
   (dict "name" "postgres" "image" "postgres:16-alpine" "port" 5432 "uid" 70 "path" "/var/lib/postgresql/data" "memory" "384Mi")
   (dict "name" "redis" "image" "redis:7-alpine" "port" 6379 "uid" 999 "path" "/data" "memory" "128Mi")
   (dict "name" "minio" "image" "cgr.dev/chainguard/minio@sha256:f74600a1a46330cdbda1ef760d17a96bd6e0f4a6f0a2c49792ca3ee7e4c6fa18" "port" 9000 "uid" 65532 "path" "/data" "memory" "512Mi")

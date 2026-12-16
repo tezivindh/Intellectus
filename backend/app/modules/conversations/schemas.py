@@ -1,5 +1,5 @@
-﻿"""
-Conversations module â€” Pydantic schemas.
+"""
+Conversations module — Pydantic schemas.
 
 Request/response models for conversations, messages, and citations.
 """

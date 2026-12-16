@@ -8,14 +8,6 @@ const nextConfig: NextConfig = {
       ? [{ source: "/api/:path*", destination: "http://localhost:8000/api/:path*" }]
       : [];
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;

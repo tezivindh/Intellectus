@@ -1,5 +1,5 @@
-﻿"""
-LLM Service â€” OpenAI-compatible client for Groq.
+"""
+LLM Service — OpenAI-compatible client for Groq.
 
 Implements the fallback strategy from the technical spec:
 - Primary model (gpt-oss-120b) with retry + exponential backoff
@@ -80,7 +80,7 @@ class LLMService:
         if result is not None:
             return result
 
-        # Primary failed â€” try fallback
+        # Primary failed — try fallback
         logger.warning(
             "Primary LLM failed, switching to fallback",
             primary_model=self.settings.llm_primary_model,
@@ -210,7 +210,7 @@ class LLMService:
 
     @staticmethod
     def _backoff_delay(attempt: int, base: float, maximum: float) -> float:
-        """Exponential backoff with Â±25% jitter."""
+        """Exponential backoff with ±25% jitter."""
         delay = min(base * (2**attempt), maximum)
         jitter = delay * 0.25 * (2 * random.random() - 1)
         return float(min(maximum, max(0.0, delay + jitter)))

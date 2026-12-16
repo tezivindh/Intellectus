@@ -1,4 +1,4 @@
-﻿# Intellectus â€” company knowledge you can check
+# Intellectus — company knowledge you can check
 
 Intellectus lets teams upload internal documents and ask questions with citations to the source passages. Organizations, roles, groups and document permissions apply to both the library and search. The platform also finds conflicting/stale knowledge, keeps document versions, and turns answers into tasks or email drafts that require human approval.
 
@@ -79,13 +79,28 @@ The suite covers authentication, tenant/document authorization, invitation expir
 
 `requirements.txt` and `requirements-dev.txt` install dependencies defined in `pyproject.toml`. Pytest is configured in `backend/pytest.ini`. A temporary install-time `braces` nesting guard protects development lint tooling until an upstream fix is available; its regression tests run with `npm test`. Registry advisory metadata still reports that upstream version.
 
-## DevOps capstone
+## OCI deployment
 
-The [submission guide](docs/CAPSTONE.md) maps all ten grading modules to files and evidence. The [operations guide](docs/OPERATIONS.md) covers local Kubernetes, AWS Mumbai, deployment identity, monitoring and teardown. [Security notes](docs/SECURITY.md) explain the Trivy gate and scan results.
+Use Docker Compose on an existing VM. The AWS Terraform configuration and optional EKS job are separate from this deployment. Use a dedicated checkout with a private `.env` (mode 600). Set distinct random hex values for `SECRET_KEY`, `JWT_SECRET_KEY`, `DB_PASSWORD` and `MINIO_SECRET_KEY`. Generate each with `openssl rand -hex 32`. Preserve these values across upgrades. Set `LLM_API_KEY` for chat.
+
+For a Cloudflare Tunnel, set `ORIGIN` to the public HTTPS origin and `TUNNEL_NETWORK` to the existing cloudflared Docker network. Configure the published hostname to use `http://knowops-web:8080`. Only the frontend joins that network.
+
+```bash
+docker compose -f docker-compose.yml -f compose.oci.yml -f compose.tunnel.yml config -q
+docker compose -f docker-compose.yml -f compose.oci.yml -f compose.tunnel.yml up -d --build --wait
+curl -fsS http://127.0.0.1:3000/nginx-health
+docker exec intellectus-backend python -c "import urllib.request; print(urllib.request.urlopen('http://localhost:8000/ready').read())"
+```
+
+Omit the tunnel file for loopback-only testing. The optional `-f compose.micro.yml` overlay limits memory and worker concurrency for demos. A 1 GB host may still exhaust memory during builds or embedding workloads. Check image architecture before moving to Ampere.
+
+## Engineering and operations
+
+The [operations guide](docs/OPERATIONS.md) covers local Kubernetes, AWS Mumbai, deployment identity, monitoring and teardown. [Security notes](docs/SECURITY.md) explain the Trivy gate and scan results. The original [capstone guide](docs/CAPSTONE.md) is retained for historical context.
 
 - `.github/workflows/action.yml`: tests and quality checks **before image builds**, Trivy on backend/Nginx/Next images, GHCR commit-SHA publication, and opt-in EKS deployment with GitHub OIDC.
 - `terraform/`: VPC, two public subnets, EKS worker group, EBS CSI, and scoped deployment identity. Credentials, state, plans and real variable files are excluded from Git.
-- `k8s/` and `helm/Intellectus/`: bootstrap manifests and a complete chart with two backend/frontend replicas, internal Services, migration Job, data persistence and Ingress routing.
+- `k8s/` and `helm/knowops/`: bootstrap manifests and a complete chart with two backend/frontend replicas, internal Services, migration Job, data persistence and Ingress routing.
 - `monitoring/`: Prometheus/Grafana Helm values, ServiceMonitor support and a provisioned application dashboard.
 - `scripts/verify.sh`, `scripts/scan-images.sh`, `scripts/deploy-local.sh`: reproducible validation, scanning and local deployment.
 - `evidence/`: executed check output and screenshots, with external submission gaps explicitly identified.
@@ -94,4 +109,4 @@ Real AWS resources cost money. Run the documented teardown after evaluation and 
 
 Repository: https://github.com/tezivindh/Intellectus
 
-Proprietary â€” all rights reserved.
+Proprietary — all rights reserved.

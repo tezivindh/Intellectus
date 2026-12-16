@@ -1,10 +1,10 @@
-﻿services:
+services:
   # ---------------------------------------------------------------------------
-  # PostgreSQL â€” Primary database
+  # PostgreSQL — Primary database
   # ---------------------------------------------------------------------------
   postgres:
     image: postgres:16-alpine
-    container_name: Intellectus-postgres
+    container_name: intellectus-postgres
     environment:
       POSTGRES_USER: Intellectus
       POSTGRES_PASSWORD: Intellectus
@@ -23,11 +23,11 @@
       - Intellectus
 
   # ---------------------------------------------------------------------------
-  # Redis â€” Job queue and caching
+  # Redis — Job queue and caching
   # ---------------------------------------------------------------------------
   redis:
     image: redis:7-alpine
-    container_name: Intellectus-redis
+    container_name: intellectus-redis
     ports:
       - "127.0.0.1:6379:6379"
     volumes:
@@ -41,11 +41,11 @@
       - Intellectus
 
   # ---------------------------------------------------------------------------
-  # Qdrant â€” Vector search engine
+  # Qdrant — Vector search engine
   # ---------------------------------------------------------------------------
   qdrant:
     image: qdrant/qdrant:v1.12.4
-    container_name: Intellectus-qdrant
+    container_name: intellectus-qdrant
     ports:
       - "127.0.0.1:6333:6333"
       - "127.0.0.1:6334:6334"
@@ -66,11 +66,11 @@
       - Intellectus
 
   # ---------------------------------------------------------------------------
-  # MinIO â€” S3-compatible object storage
+  # MinIO — S3-compatible object storage
   # ---------------------------------------------------------------------------
   minio:
     image: cgr.dev/chainguard/minio@sha256:f74600a1a46330cdbda1ef760d17a96bd6e0f4a6f0a2c49792ca3ee7e4c6fa18
-    container_name: Intellectus-minio
+    container_name: intellectus-minio
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: Intellectus
@@ -94,14 +94,14 @@
       - Intellectus
 
   # ---------------------------------------------------------------------------
-  # Backend API â€” FastAPI
+  # Backend API — FastAPI
   # ---------------------------------------------------------------------------
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: Intellectus-backend:local
-    container_name: Intellectus-backend
+    image: intellectus-backend:local
+    container_name: intellectus-backend
     healthcheck:
       test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/ready', timeout=4)"]
       interval: 10s
@@ -137,14 +137,14 @@
       - Intellectus
 
   # ---------------------------------------------------------------------------
-  # Worker â€” Celery background jobs
+  # Worker — Celery background jobs
   # ---------------------------------------------------------------------------
   worker:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: Intellectus-backend:local
-    container_name: Intellectus-worker
+    image: intellectus-backend:local
+    container_name: intellectus-worker
     command: >
       celery -A app.services.queue.celery_app worker
       --loglevel=info
@@ -180,8 +180,8 @@
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: Intellectus-backend:local
-    container_name: Intellectus-reconciler
+    image: intellectus-backend:local
+    container_name: intellectus-reconciler
     command: python -m app.services.queue.reconcile
     env_file:
       - .env
@@ -212,7 +212,7 @@
 
 
   next:
-    image: Intellectus-next:local
+    image: intellectus-next:local
     build:
       context: ./frontend
       target: next-runtime
@@ -220,11 +220,11 @@
       - Intellectus
 
   frontend:
-    image: Intellectus-frontend:local
+    image: intellectus-frontend:local
     build:
       context: ./frontend
       target: runtime
-    container_name: Intellectus-frontend
+    container_name: intellectus-frontend
     ports:
       - "3000:8080"
       - "5173:8080"
